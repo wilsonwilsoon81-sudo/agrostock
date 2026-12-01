@@ -14,22 +14,33 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 // Middlewares globales
+// Configuración de CORS para múltiples entornos
+// Configuración de CORS limpia y lógica
 const allowedOrigins = process.env.NODE_ENV === 'production'
-  ? ['https://agrostock-frontend.vercel.app']  // Reemplaza con tu URL real de Vercel
-  : ['http://localhost:5173'];
+  ? [
+      'https://agrostock-frontend.vercel.app'
+    ]
+  : [
+      'http://localhost:5173', // Frontend local
+      'http://localhost:3001'  // Backend local (para pruebas con Postman)
+    ];
 
 app.use(cors({
   origin: function (origin, callback) {
-    // Permitir requests sin origin (como Postman, mobile apps)
+    // Permitir requests sin origin (Postman, apps móviles, curl)
     if (!origin) return callback(null, true);
     
     if (allowedOrigins.indexOf(origin) !== -1) {
       callback(null, true);
     } else {
-      callback(new Error('CORS no permite este origen'));
+      console.log('⚠️ Origen bloqueado por CORS:', origin);
+      callback(new Error('No permitido por CORS'));
     }
   },
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
   credentials: true,
+  optionsSuccessStatus: 200
 }));
 
 app.use(express.json());
