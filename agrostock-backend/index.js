@@ -14,10 +14,21 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 // Middlewares globales
+const allowedOrigins = process.env.NODE_ENV === 'production'
+  ? ['https://agrostock-frontend.vercel.app']  // Reemplaza con tu URL real de Vercel
+  : ['http://localhost:5173'];
+
 app.use(cors({
-  origin: process.env.NODE_ENV === 'production' 
-    ? ['https://agrostock.vercel.app', 'https://agrostock-wilsonwilsoon81-sudo.vercel.app']
-    : 'http://localhost:5173',
+  origin: function (origin, callback) {
+    // Permitir requests sin origin (como Postman, mobile apps)
+    if (!origin) return callback(null, true);
+    
+    if (allowedOrigins.indexOf(origin) !== -1) {
+      callback(null, true);
+    } else {
+      callback(new Error('CORS no permite este origen'));
+    }
+  },
   credentials: true,
 }));
 
