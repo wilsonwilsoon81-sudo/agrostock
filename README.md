@@ -5,10 +5,10 @@ Sistema web de gestión de inventario agrícola diseñado para pequeños product
 ## 📱 Capturas de Pantalla
 
 ### Dashboard principal
-![Dashboard de AgroStock](screenshots/dashboard.png)
+![Dashboard de AgroStock](screenshots/Dashboard.png)
 
 ### Página de Login
-![Login de AgroStock](screenshots/login.png)
+![Login de AgroStock](screenshots/Login.png)
 
 ### Página de Registro
 ![Registro de AgroStock](screenshots/Registro.png)
@@ -81,6 +81,7 @@ Los pequeños productores agrícolas en Latinoamérica frecuentemente gestionan 
 - **VS Code** - Editor de código
 
 ## 🏗️ Arquitectura del Proyecto
+```
 agrostock/
 ├── agrostock-backend/
 │ ├── config/
@@ -127,6 +128,7 @@ agrostock/
 │ ├── App.jsx
 │ └── main.jsx
 └── .env.local # Variables de entorno
+```
 
 ## 🔗 Endpoints de la API
 
@@ -338,9 +340,9 @@ if (movement.type === 'entrada') {
 Este proyecto está bajo la Licencia MIT. Ver el archivo LICENSE para más detalles.
 
 ### 🙏 Agradecimientos
-- MongoDB Atlas - Base de datos cloud gratuita para desarrollo
-- Tailwind CSS - Framework que aceleró el desarrollo del frontend
-- Comunidad de desarrollo - Por recursos y tutoriales abiertos
+MongoDB Atlas - Base de datos cloud gratuita para desarrollo
+Tailwind CSS - Framework que aceleró el desarrollo del frontend
+Comunidad de desarrollo - Por recursos y tutoriales abiertos
 
-- ¿Tienes sugerencias o quieres contribuir? Abre un issue o envía un pull request.
-- ⭐ Si este proyecto te fue útil, dale una estrella en GitHub.
+¿Tienes sugerencias o quieres contribuir? Abre un issue o envía un pull request.
+⭐ Si este proyecto te fue útil, dale una estrella en GitHub.
