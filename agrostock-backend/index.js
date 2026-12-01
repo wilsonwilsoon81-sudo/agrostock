@@ -14,7 +14,13 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 // Middlewares globales
-app.use(cors());
+app.use(cors({
+  origin: process.env.NODE_ENV === 'production' 
+    ? ['https://agrostock.vercel.app', 'https://agrostock-wilsonwilsoon81-sudo.vercel.app']
+    : 'http://localhost:5173',
+  credentials: true,
+}));
+
 app.use(express.json());
 
 // Conexión a MongoDB

@@ -341,8 +341,11 @@ Este proyecto está bajo la Licencia MIT. Ver el archivo LICENSE para más detal
 
 ### 🙏 Agradecimientos
 MongoDB Atlas - Base de datos cloud gratuita para desarrollo
+
 Tailwind CSS - Framework que aceleró el desarrollo del frontend
+
 Comunidad de desarrollo - Por recursos y tutoriales abiertos
 
 ¿Tienes sugerencias o quieres contribuir? Abre un issue o envía un pull request.
+
 ⭐ Si este proyecto te fue útil, dale una estrella en GitHub.
