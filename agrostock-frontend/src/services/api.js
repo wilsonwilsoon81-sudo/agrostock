@@ -1,7 +1,10 @@
 import axios from 'axios';
 
+// PRUEBA TEMPORAL: Hardcodeamos la URL para descartar fallos de variables de entorno en Vercel
+const API_URL = 'https://agrostock-0scl.onrender.com'; 
+
 const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:3001',
+  baseURL: API_URL,
   timeout: 10000,
 });
 
